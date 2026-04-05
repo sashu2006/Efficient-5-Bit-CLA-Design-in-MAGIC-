@@ -1,0 +1,73 @@
+.include TSMC_180nm.txt
+.param vdd = 1.8
+.param LAMBDA = 0.09u
+.param width_N = 9u
+.global gnd vdd
+
+VGS D gnd pulse 0 1.8 10ns 100ps 100ps 35ns 70ns
+VC clk gnd pulse 0 1.8 5ns 100ps 100ps 20ns 40ns
+VDS V gnd 1.8
+C1 Q gnd 500f
+
+M1 X D gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+M2 X clk A V CMOSP W={4*width_N} L={2*LAMBDA}
++AS={5*4*width_N*LAMBDA} PS={10*LAMBDA+2*4*width_N} AD={5*4*width_N*LAMBDA} PD={10*LAMBDA+2*4*width_N}
+
+M3 A D V V CMOSP W={4*width_N} L={2*LAMBDA}
++AS={5*4*width_N*LAMBDA} PS={10*LAMBDA+2*4*width_N} AD={5*4*width_N*LAMBDA} PD={10*LAMBDA+2*4*width_N}
+
+M4 B clk gnd gnd CMOSN W={4*width_N} L={2*LAMBDA}
++ AS={5*4*width_N*LAMBDA} PS={10*LAMBDA+2*4*width_N} AD={5*4*width_N*LAMBDA} PD={10*LAMBDA+2*4*width_N}
+
+M5 Y X B gnd CMOSN W={4*width_N} L={2*LAMBDA}
++ AS={5*4*width_N*LAMBDA} PS={10*LAMBDA+2*4*width_N} AD={5*4*width_N*LAMBDA} PD={10*LAMBDA+2*4*width_N}
+
+M6 Y clk V V CMOSP W={2*width_N} L={2*LAMBDA}
++AS={5*2*width_N*LAMBDA} PS={10*LAMBDA+2*2*width_N} AD={5*2*width_N*LAMBDA} PD={10*LAMBDA+2*2*width_N}
+
+M7 C Y gnd gnd CMOSN W={2*width_N} L={2*LAMBDA}
++ AS={5*2*width_N*LAMBDA} PS={10*LAMBDA+2*2*width_N} AD={5*2*width_N*LAMBDA} PD={10*LAMBDA+2*2*width_N}
+
+M8 P clk C gnd CMOSN W={2*width_N} L={2*LAMBDA}
++ AS={5*2*width_N*LAMBDA} PS={10*LAMBDA+2*2*width_N} AD={5*2*width_N*LAMBDA} PD={10*LAMBDA+2*2*width_N}
+
+M9 P Y V V CMOSP W={2*width_N} L={2*LAMBDA}
++AS={5*2*width_N*LAMBDA} PS={10*LAMBDA+2*2*width_N} AD={5*2*width_N*LAMBDA} PD={10*LAMBDA+2*2*width_N}
+
+M10 Q P gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+M11 Q P V V CMOSP W={2*width_N} L={2*LAMBDA}
++AS={5*2*width_N*LAMBDA} PS={10*LAMBDA+2*2*width_N} AD={5*2*width_N*LAMBDA} PD={10*LAMBDA+2*2*width_N}
+
+
+
+
+.tran 10p 500ns
+
+//.measure tran tfall_1 TRIG V(D) VAL=0.9 RISE=1 TARG V(X) VAL=0.9 FALL=1
+//.measure tran trise_1 TRIG V(D) VAL=0.9 FALL=1 TARG V(X) VAL=0.9 RISE=1
+//.measure tran t_setup param='(trise_1+tfall_1)/2'
+
+//.measure tran tfall_1 TRIG V(clk) VAL=0.9 RISE=1 TARG V(Q) VAL=0.9 FALL=1
+//.measure tran trise_1 TRIG V(clk) VAL=0.9 RISE=2 TARG V(Q) VAL=0.9 RISE=1
+//.measure tran t_setup param='(trise_1+tfall_1)/2'
+
+* .measure tran trise_2 TRIG V(X) VAL=0.9 RISE=1 TARG V(Y) VAL=0.9 FALL=1
+* .measure tran tfall_2 TRIG V(X) VAL=0.9 FALL=1 TARG V(Y) VAL=0.9 RISE=1
+* .measure tran t_hold param='(trise_2+tfall_2)/2'
+
+.measure tran dXY TRIG V(clk) VAL=0.9 RISE=1 TARG V(Y) VAL=0.9 FALL=1
+//.measure tran tfall_2 TRIG V(X) VAL=0.9 FALL=1 TARG V(Y) VAL=0.9 RISE=1
+
+.control
+run
+set color0 = black
+set color1 = white
+set linewidth = 20
+set curplottitle = 'Sashwat_Balaji_2024102002'
+//plot V(D)+2 V(Q) 4+V(clk)
+plot V(D) V(Q)+2 V(clk)+4
+.endc

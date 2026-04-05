@@ -1,0 +1,91 @@
+* SPICE3 file created from tspc_ff.ext - technology: scmos
+.include TSMC_180nm.txt
+.param vdd = 1.8
+.param LAMBDA = 0.09u
+.param width_N = 9u
+.global gnd vdd
+
+VGS d gnd pulse 0 1.8 10ns 100ps 100ps 35ns 70ns
+VC clk gnd pulse 0 1.8 5ns 100ps 100ps 20ns 40ns
+VDS vdd gnd 1.8
+
+
+.option scale=90n
+
+M1000 a_n15_16# d vdd w_n29_10# CMOSP w=40 l=2
++  ad=80p pd=44u as=0.24n ps=92u
+M1001 a_40_11# y gnd gnd CMOSN w=20 l=2
++  ad=40p pd=24u as=100p ps=50u
+M1002 x clk a_n15_16# w_n29_10# CMOSP w=40 l=2
++  ad=0.24n pd=92u as=80p ps=44u
+M1003 a_34_47# clk a_40_11# gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=40p ps=24u
+M1004 a_34_47# y vdd w_n29_10# CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1005 y clk vdd w_n29_10# CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1006 x d gnd gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1007 a_16_n15# clk gnd gnd CMOSN w=40 l=2
++  ad=80p pd=44u as=0.2n ps=90u
+M1008 y x a_16_n15# gnd CMOSN w=40 l=2
++  ad=0.2n pd=90u as=80p ps=44u
+M1009 q a_34_47# vdd w_n29_10# CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1010 q a_34_47# gnd gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=66p ps=38u
+C0 x a_n15_16# 0
+C1 y clk 0.08209f
+C2 x w_n29_10# 0.02512f
+C3 x clk 0.05146f
+C4 d gnd 0.00153f
+C5 w_n29_10# vdd 0.0615f
+C6 vdd clk 0.25241f
+C7 w_n29_10# clk 0.09716f
+C8 w_n29_10# q 0.01312f
+C9 gnd y 0.00211f
+C10 vdd a_34_47# 0
+C11 w_n29_10# a_34_47# 0.054f
+C12 x gnd 0.00113f
+C13 d x 0.00137f
+C14 clk a_34_47# 0.11473f
+C15 d vdd 0.00113f
+C16 q a_34_47# 0.04532f
+C17 d w_n29_10# 0.0214f
+C18 x y 0.22141f
+C19 gnd clk 0.0023f
+C20 d clk 0.04872f
+C21 y vdd 0
+C22 w_n29_10# y 0.02746f
+C23 gnd a_34_47# 0.00116f
+C24 x vdd 0
+C25 gnd 0 0.45422f 
+C26 q 0 0.05912f 
+C27 x 0 0.2125f 
+C28 vdd 0 0.42616f 
+C29 y 0 0.29334f 
+C30 a_34_47# 0 0.27311f 
+C31 d 0 0.21307f 
+C32 clk 0 1.46633f 
+C33 w_n29_10# 0 4.35106f 
+                                       
+                                                    
+
+.tran 10p 500ns
+* .measure tran tfall_1 TRIG V(d) VAL=0.9 RISE=1 TARG V(x) VAL=0.9 FALL=1
+* .measure tran trise_1 TRIG V(d) VAL=0.9 FALL=1 TARG V(x) VAL=0.9 RISE=1
+* .measure tran t_setup param='(trise_1+tfall_1)/2'
+
+* .measure tran tfall_1 TRIG V(clk) VAL=0.9 RISE=1 TARG V(Q) VAL=0.9 RISE=1
+* .measure tran trise_1 TRIG V(clk) VAL=0.9 RISE=2 TARG V(Q) VAL=0.9 FALL=1
+* .measure tran t_cq param='(trise_1+tfall_1)/2'
+
+.measure tran dXY TRIG V(clk) VAL=0.9 RISE=1 TARG V(y) VAL=0.9 FALL=1
+
+.control
+run
+set color0 = black
+set color1 = white
+set linewidth = 20
+plot V(D)+2 V(Q) 4+V(clk)
+.endc

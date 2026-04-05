@@ -1,0 +1,57 @@
+* SPICE3 file created from xor.ext - technology: scmos
+
+.option scale=90n
+
+M1000 vdd qcomp q w_42_6# pfet w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1001 gnd b bcomp Gnd nfet w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1002 qcomp bcomp acomp Gnd nfet w=20 l=2
++  ad=60p pd=26u as=100p ps=50u
+M1003 vdd b bcomp w_n31_n8# pfet w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1004 acomp a vdd w_n31_n8# pfet w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1005 gnd qcomp q Gnd nfet w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1006 acomp a gnd Gnd nfet w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1007 a b qcomp Gnd nfet w=20 l=2
++  ad=100p pd=50u as=60p ps=26u
+C0 a gnd 0.00141f
+C1 b bcomp 0.20017f
+C2 qcomp w_42_6# 0.0188f
+C3 gnd acomp 0.05527f
+C4 qcomp q 0.00307f
+C5 a bcomp 0.04524f
+C6 bcomp acomp 0.00109f
+C7 w_n31_n8# b 0.04544f
+C8 a w_n31_n8# 0.03763f
+C9 w_n31_n8# acomp 0.01579f
+C10 qcomp b 0.00121f
+C11 gnd bcomp 0.04124f
+C12 vdd bcomp 0.00978f
+C13 a qcomp 0
+C14 qcomp acomp 0.07217f
+C15 w_n31_n8# vdd 0.01999f
+C16 vdd w_42_6# 0.00623f
+C17 gnd q 0
+C18 a b 0.00849f
+C19 w_n31_n8# bcomp 0.04149f
+C20 gnd qcomp 0.29303f
+C21 vdd qcomp 0
+C22 a acomp 0.00299f
+C23 qcomp bcomp 0.00145f
+C24 gnd b 0
+C25 vdd b 0.40376f
+C26 w_42_6# q 0.00787f
+C27 gnd 0 0.28588f **FLOATING
+C28 q 0 0.05529f **FLOATING
+C29 acomp 0 0.09352f **FLOATING
+C30 vdd 0 0.3052f **FLOATING
+C31 qcomp 0 0.28825f **FLOATING
+C32 a 0 0.28211f **FLOATING
+C33 bcomp 0 0.50698f **FLOATING
+C34 b 0 0.64204f **FLOATING
+C35 w_42_6# 0 0.77138f **FLOATING
+C36 w_n31_n8# 0 1.44131f **FLOATING

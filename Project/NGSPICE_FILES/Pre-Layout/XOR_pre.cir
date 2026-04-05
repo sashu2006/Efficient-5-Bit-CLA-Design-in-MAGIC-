@@ -1,0 +1,37 @@
+.include TSMC_180nm.txt
+.param LAMBDA=0.09u
+.param width_P=20*LAMBDA
+.param width_N=10*LAMBDA
+.global gnd vdd
+Vdd vdd gnd 1.8
+
+Va a gnd pulse 0 1.8 0ns 100ps 100ps 20ns 40ns
+Bva_comp a_comp gnd v = {1.8 - V(a)}
+
+Vb b gnd pulse 0 1.8 0ns 100ps 100ps 40ns 80ns
+Bvb_comp b_comp gnd v = {1.8 - V(b)}
+
+
+
+M1 a b q_comp gnd CMOSN W={2*width_N} L={2*LAMBDA} 
++ AS={5*2*width_N*LAMBDA} PS={10*LAMBDA+2*2*width_N} AD={5*2*width_N*LAMBDA} PD={10*LAMBDA+2*2*width_N}
+
+M2 a_comp b_comp q_comp gnd CMOSN W={2*width_N} L={2*LAMBDA} 
++ AS={5*2*width_N*LAMBDA} PS={10*LAMBDA+2*2*width_N} AD={5*2*width_N*LAMBDA} PD={10*LAMBDA+2*2*width_N}
+
+M3 q q_comp gnd gnd CMOSN W={2*width_N} L={2*LAMBDA} 
++ AS={5*2*width_N*LAMBDA} PS={10*LAMBDA+2*2*width_N} AD={5*2*width_N*LAMBDA} PD={10*LAMBDA+2*2*width_N}
+
+M4 q q_comp vdd vdd CMOSP W={2*width_N} L={2*LAMBDA} 
++ AS={5*2*width_N*LAMBDA} PS={10*LAMBDA+2*2*width_N} AD={5*2*width_N*LAMBDA} PD={10*LAMBDA+2*2*width_N}
+
+.tran 10p 200n
+
+.control
+run
+set color0 = white
+set color1=black
+set linewidth=10
+set curplottitle = "Sashwat_Balaji_2024102002"
+plot v(q) v(b)+2 v(a)+4
+.endc

@@ -1,0 +1,29 @@
+* SPICE3 file created from nand.ext - technology: scmos
+
+.option scale=90n
+
+M1000 out a vdd w_n20_n9# pfet w=20 l=2
++  ad=60p pd=26u as=100p ps=50u
+M1001 gnd b a_1_n35# Gnd nfet w=20 l=2
++  ad=100p pd=50u as=40p ps=24u
+M1002 a_1_n35# a out Gnd nfet w=20 l=2
++  ad=40p pd=24u as=100p ps=50u
+M1003 vdd b out w_n20_n9# pfet w=20 l=2
++  ad=100p pd=50u as=60p ps=26u
+C0 b w_n20_n9# 0.0301f
+C1 a w_n20_n9# 0.01933f
+C2 b vdd 0.00137f
+C3 a vdd 0.00137f
+C4 out b 0.00173f
+C5 gnd b 0
+C6 w_n20_n9# vdd 0.01603f
+C7 a out 0.0642f
+C8 gnd a 0
+C9 out w_n20_n9# 0.00784f
+C10 a b 0.06421f
+C11 gnd 0 0.0258f **FLOATING
+C12 out 0 0.0487f **FLOATING
+C13 vdd 0 0.10406f **FLOATING
+C14 b 0 0.20452f **FLOATING
+C15 a 0 0.17938f **FLOATING
+C16 w_n20_n9# 0 1.02851f **FLOATING

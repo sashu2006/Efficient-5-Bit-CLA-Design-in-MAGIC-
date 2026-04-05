@@ -1,0 +1,55 @@
+.include TSMC_180nm.txt
+.param LAMBDA=0.09u
+.param width_P=20*LAMBDA
+.param width_N=10*LAMBDA
+.global gnd vdd
+Vdd vdd gnd 1.8
+
+Va a gnd pulse 0 1.8 0ns 100ps 100ps 30ns 60ns
+* Bva_comp acomp gnd v = {1.8 - V(a)}
+
+Vb b gnd pulse 0 1.8 0ns 100ps 100ps 40ns 80ns
+* Bvb_comp bcomp gnd v = {1.8 - V(b)}
+
+.option scale=90n
+
+M1000 out a gnd Gnd CMOSN w=10 l=2
++  ad=30p pd=16u as=50p ps=30u
+M1001 out b a_n12_5# w_n25_n1# CMOSP w=40 l=2
++  ad=0.2n pd=90u as=80p ps=44u
+M1002 a_n12_5# a vdd w_n25_n1# CMOSP w=40 l=2
++  ad=80p pd=44u as=0.2n ps=90u
+M1003 gnd b out Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=30p ps=16u
+C0 a w_n25_n1# 0.02745f
+C1 out a 0.00157f
+C2 a b 0.17343f
+C3 w_n25_n1# vdd 0.00526f
+C4 b vdd 0
+C5 out gnd 0.08689f
+C6 gnd b 0.00405f
+C7 a vdd 0.01128f
+C8 out w_n25_n1# 0.00798f
+C9 w_n25_n1# b 0.02371f
+C10 gnd a 0.00405f
+C11 out b 0.00784f
+C12 gnd 0 0.04191f 
+C13 out 0 0.06872f 
+C14 vdd 0 0.0228f 
+C15 b 0 0.13583f 
+C16 a 0 0.14272f 
+C17 w_n25_n1# 0 1.56686f 
+
+
+
+
+.tran 10p 200n
+
+.control
+run
+set color0 = white
+set color1=black
+set linewidth=10
+set curplottitle = "Sashwat_Balaji_2024102002"
+plot v(out) v(b)+2 v(a)+4
+.endc

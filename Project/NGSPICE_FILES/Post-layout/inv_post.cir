@@ -1,0 +1,39 @@
+.include TSMC_180nm.txt
+.param LAMBDA=0.09u
+.param width_P=20*LAMBDA
+.param width_N=10*LAMBDA
+.global gnd vdd
+Vdd vdd gnd 1.8
+Vin x gnd pulse 0 1.8 5ns 100ps 100ps 20ns 40ns
+
+
+
+* SPICE3 file created from pro_inv.ext - technology: scmos
+
+.option scale=90n
+
+M1000 y x gnd gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1001 y x vdd w_n12_n15# CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+C0 y w_n12_n15# 0.006f
+C1 x w_n12_n15# 0.01896f
+C2 y x 0.05741f
+C3 gnd x 0.02433f
+C4 gnd 0 0.02518f 
+C5 y 0 0.05142f 
+C6 vdd 0 0.01603f 
+C7 x 0 0.16164f 
+C8 w_n12_n15# 0 0.79549f 
+
+
+.tran 10p 200n
+
+.control
+run
+set curplottitle = "Sashwat_Balaji_2024102002"
+set color0 = white
+set color1=black
+set linewidth=10
+plot v(y) v(x)+2
+.endc
